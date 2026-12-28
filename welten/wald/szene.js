@@ -836,8 +836,8 @@
   function zeichneIgel(ctx, i, env) {
     if (i.kugel) {
       // Stachelkugel, ab und zu guckt die Nase raus / spiky ball, the nose peeks out now and then
-      var wackeln = Math.sin(env.t * 1.3) > 0.7 ? zittern(env) : 0;
-      aufSprite(ctx, i.x + wackeln, i.y, 10, 8, { tier: true, spiegeln: i.richtung < 0 }, function () {
+      var rollen = Math.sin(env.t * 1.3) > 0.7 ? zittern(env) : 0;
+      aufSprite(ctx, i.x + rollen, i.y, 10, 8, { tier: true, spiegeln: i.richtung < 0 }, function () {
         ctx.drawImage(bilder.igelKugel, 0, 0);
         if (Math.sin(env.t * 0.9) > 0.8) {
           ctx.fillStyle = FARBEN.k;

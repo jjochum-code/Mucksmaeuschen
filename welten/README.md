@@ -129,6 +129,8 @@ Eine alte `welt.json` wird übrigens noch gelesen – aber nur, wenn die App üb
 3. In `berge/welt.js` die id ändern (`MM.welten.daten('berge', …)`) und die Daten anpassen.
 4. In `welten/liste.js` die id `"berge"` in die Liste eintragen.
 
+Danach prüft `npm test`, ob die Welt ohne Fehler durch alle vier Stufen läuft (macht GitHub bei jedem Push auch von selbst).
+
 ## Regeln
 
 - Keine Dateien aus dem Internet laden (keine CDNs, keine Web-Fonts) – die App läuft offline

@@ -54,9 +54,20 @@ img/                 Logo und Icons
 welten/liste.js      welche Welten es gibt (Reihenfolge der Auswahl)
 welten/<welt>/       je Welt: welt.js (Daten), szene.js (Zeichnung), Vorschau, assets/
 nginx/, docker-compose.yml   optional: lokaler Webserver
+tests/               automatische Tests (nur für die Entwicklung)
 ```
 
 Eine eigene Welt bauen: siehe [welten/README.md](welten/README.md).
+
+## Tests und Code-Prüfung
+Die App selbst braucht kein npm. Wer entwickelt, kann vor dem Hochladen prüfen (Node 22 oder neuer):
+
+```bash
+npm test                  # Lautstärke-Logik, alle Welten, keine fremden Server
+npm ci && npm run lint    # ESLint
+```
+
+Beides läuft auf GitHub bei jedem Push und Pull Request; nur wenn es auf `main` grün ist, geht die App online.
 
 ## Optional: mit Webserver (nginx)
 Für Tests wie im späteren Betrieb (oder damit das Mikrofon nur einmal erlaubt werden muss):

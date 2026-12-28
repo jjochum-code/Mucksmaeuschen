@@ -1,0 +1,15 @@
+{
+  "name": "mucksmaeuschen",
+  "private": true,
+  "description": "Lautstärke-Anzeige für die Grundschule – npm wird nur für Tests und Code-Prüfung gebraucht",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test 'tests/*.test.js'",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}
