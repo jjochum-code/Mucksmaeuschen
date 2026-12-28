@@ -1,3 +1,6 @@
 node_modules
 dist
 .DS_Store
+lcov.info
+sarif/
+badges/

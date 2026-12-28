@@ -1,5 +1,12 @@
 # Mucksmäuschen
 
+[![CI](https://github.com/jjochum-code/Mucksmaeuschen/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jjochum-code/Mucksmaeuschen/actions/workflows/ci.yml)
+[![Codequalität](https://jjochum-code.github.io/Mucksmaeuschen/badges/qualitaet.svg)](https://github.com/jjochum-code/Mucksmaeuschen/actions/workflows/ci.yml?query=branch%3Amain)
+[![Testabdeckung](https://jjochum-code.github.io/Mucksmaeuschen/badges/abdeckung.svg)](https://github.com/jjochum-code/Mucksmaeuschen/actions/workflows/ci.yml?query=branch%3Amain)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jjochum-code/Mucksmaeuschen/badge)](https://scorecard.dev/viewer/?uri=github.com/jjochum-code/Mucksmaeuschen)
+[![Version](https://jjochum-code.github.io/Mucksmaeuschen/badges/version.svg)](https://github.com/jjochum-code/Mucksmaeuschen/releases)
+[![Lizenz](https://jjochum-code.github.io/Mucksmaeuschen/badges/lizenz.svg)](LICENSE)
+
 Kostenloses Open-Source-Ruhespiel für Grundschulklassen (Smartboard, Beamer, Tablet):
 Ist die Klasse ruhig, wird eine Spielwelt lebendig – wird es laut, zieht sie sich zurück.
 Die Lautstärke wird **nur lokal** im Browser ausgewertet – nichts wird aufgezeichnet,
@@ -53,7 +60,7 @@ js/app.js            Oberfläche und Ablauf
 img/                 Logo und Icons
 welten/liste.js      welche Welten es gibt (Reihenfolge der Auswahl)
 welten/<welt>/       je Welt: welt.js (Daten), szene.js (Zeichnung), Vorschau, assets/
-nginx/, docker-compose.yml   optional: lokaler Webserver
+nginx/, docker-compose.yml, Dockerfile   optional: lokaler Webserver
 tests/               automatische Tests (nur für die Entwicklung)
 ```
 
@@ -68,6 +75,14 @@ npm ci && npm run lint    # ESLint
 ```
 
 Beides läuft auf GitHub bei jedem Push und Pull Request; nur wenn es auf `main` grün ist, geht die App online.
+
+Bei jedem Push berechnet die CI außerdem Codequalität (CodeQL) und Testabdeckung und zeichnet daraus die Badges oben. Die Funde stehen in der Zusammenfassung des CI-Laufs, die Berechnung in `scripts/score.js`.
+
+Neue Version veröffentlichen: auf GitHub **Actions → Release → Run workflow**. Dabei entsteht auch ein fertiges Docker-Image:
+
+```bash
+docker run -d -p 8080:80 ghcr.io/jjochum-code/mucksmaeuschen
+```
 
 ## Optional: mit Webserver (nginx)
 Für Tests wie im späteren Betrieb (oder damit das Mikrofon nur einmal erlaubt werden muss):

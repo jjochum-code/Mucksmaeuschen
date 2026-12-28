@@ -14,7 +14,7 @@ module.exports = [
     languageOptions: { sourceType: 'script', globals: { ...globals.browser, MM: 'readonly' } },
   },
   {
-    files: ['tests/**/*.js', 'eslint.config.js'],
+    files: ['tests/**/*.js', 'scripts/**/*.js', 'eslint.config.js'],
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
 ];

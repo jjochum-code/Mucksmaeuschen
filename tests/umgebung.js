@@ -6,6 +6,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { pathToFileURL } = require('node:url');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -81,7 +82,7 @@ function ladeBasis() {
   };
   umgebung.window = umgebung;
   vm.createContext(umgebung);
-  const lade = (datei) => vm.runInContext(fs.readFileSync(path.join(ROOT, datei), 'utf8'), umgebung, { filename: datei });
+  const lade = (datei) => vm.runInContext(fs.readFileSync(path.join(ROOT, datei), 'utf8'), umgebung, { filename: pathToFileURL(path.join(ROOT, datei)).href });
   ['js/config.js', 'js/loudness.js', 'js/welten.js', 'welten/liste.js'].forEach(lade);
 
   let uhr = 0;
